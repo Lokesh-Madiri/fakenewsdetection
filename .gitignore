@@ -1,0 +1,84 @@
+# Dependencies
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+
+dist/
+build/
+out/
+
+# React/Vite
+
+.vite/
+coverage/
+
+# Logs
+
+logs/
+*.log
+
+# OS files
+
+.DS_Store
+Thumbs.db
+
+# IDEs
+
+.vscode/
+.idea/
+
+# Temporary files
+
+temp/
+tmp/
+*.tmp
+
+# Cache
+
+.cache/
+.parcel-cache/
+
+# Python (if used for ML/OCR)
+
+**pycache**/
+*.pyc
+*.pyo
+venv/
+.venv/
+
+# Database
+
+*.sqlite
+*.db
+
+# Uploaded files
+
+uploads/
+storage/
+
+# OCR / AI models (optional - if large)
+
+*.traineddata
+
+# Generated reports
+
+reports/
+exports/
+
+# Misc
+
+*.swp
+*.swo

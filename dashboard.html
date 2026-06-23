@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fake News Detection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-shield-alt"></i>
+            <h2>Fake News AI</h2>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-item" data-section="profile">
+                <i class="fas fa-user-circle"></i>
+                <span>Profile</span>
+            </a>
+            <a href="#" class="nav-item" data-section="analyze">
+                <i class="fas fa-search"></i>
+                <span>Analyze News</span>
+            </a>
+            <a href="#" class="nav-item" data-section="history">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </a>
+            <a href="#" class="nav-item" data-section="statistics">
+                <i class="fas fa-chart-pie"></i>
+                <span>Statistics</span>
+            </a>
+            <a href="#" class="nav-item" data-section="trending">
+                <i class="fas fa-fire"></i>
+                <span>Trending Topics</span>
+            </a>
+            <a href="#" class="nav-item" data-section="model-info">
+                <i class="fas fa-brain"></i>
+                <span>Model Info</span>
+            </a>
+            <a href="#" class="nav-item" data-section="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Toolbar -->
+        <header class="toolbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="toolbar-search">
+                <input type="text" id="globalSearch" placeholder="Search...">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="toolbar-actions">
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <img src="https://ui-avatars.com/api/?name=User&background=FFB6C1&color=fff" alt="User" class="user-avatar" id="userAvatar">
+                    <span class="user-name" id="userName">User</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Dashboard Sections -->
+        <div class="content-wrapper">
+            <!-- Home Section -->
+            <section id="homeSection" class="dashboard-section active">
+                <div class="welcome-banner">
+                    <h1>Welcome to Fake News Detection</h1>
+                    <p>Analyze news articles and detect fake information using AI</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-newspaper"></i>
+                        <div class="stat-info">
+                            <h3 id="totalAnalyzed">0</h3>
+                            <p>Total Analyzed</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3 id="realCount">0</h3>
+                            <p>Real News</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <h3 id="fakeCount">0</h3>
+                            <p>Fake News</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-info">
+                            <h3 id="accuracyRate">95%</h3>
+                            <p>Accuracy Rate</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-grid">
+                        <button class="action-card" onclick="showSection('analyze')">
+                            <i class="fas fa-search"></i>
+                            <span>Analyze News</span>
+                        </button>
+                        <button class="action-card" onclick="showSection('history')">
+                            <i class="fas fa-history"></i>
+                            <span>View History</span>
+                        </button>
+                        <button class="action-card" onclick="showSection('statistics')">
+                            <i class="fas fa-chart-pie"></i>
+                            <span>Statistics</span>
+                        </button>
+                        <button class="action-card" onclick="showSection('profile')">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Profile Section -->
+            <section id="profileSection" class="dashboard-section">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">
+                        <img src="https://ui-avatars.com/api/?name=User&background=FFB6C1&color=fff&size=150" alt="Profile" id="profileAvatar">
+                    </div>
+                    <div class="profile-info-basic">
+                        <h2 id="profileName">User Name</h2>
+                        <p id="profileEmail">user@example.com</p>
+                        <button class="btn-secondary" id="editProfileBtn">Edit Profile</button>
+                    </div>
+                </div>
+                
+                <div class="profile-details-grid">
+                    <div class="detail-card">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <h4>Full Name</h4>
+                            <p id="profileFullName">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p id="profileEmailDetail">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p id="profilePhone">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <h4>Date of Birth</h4>
+                            <p id="profileDob">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-venus-mars"></i>
+                        <div>
+                            <h4>Gender</h4>
+                            <p id="profileGender">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p id="profileAddress">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-city"></i>
+                        <div>
+                            <h4>City</h4>
+                            <p id="profileCity">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-globe"></i>
+                        <div>
+                            <h4>Country</h4>
+                            <p id="profileCountry">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-mail-bulk"></i>
+                        <div>
+                            <h4>Pincode</h4>
+                            <p id="profilePincode">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-card">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Member Since</h4>
+                            <p id="memberSince">-</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-stats">
+                    <h3>Activity Statistics</h3>
+                    <div class="activity-grid">
+                        <div class="activity-item">
+                            <span class="label">Total Analyses:</span>
+                            <span class="value" id="profileTotalAnalyses">0</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="label">Fake Detected:</span>
+                            <span class="value fake" id="profileFakeDetected">0</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="label">Real Verified:</span>
+                            <span class="value real" id="profileRealVerified">0</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="label">Feedback Given:</span>
+                            <span class="value" id="profileFeedback">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Analyze News Section -->
+            <section id="analyzeSection" class="dashboard-section">
+                <div class="analyze-container">
+                    <h2>Analyze News Article</h2>
+                    
+                    <div class="analysis-inputs">
+                        <div class="input-group">
+                            <label for="newsHeadline"><i class="fas fa-heading"></i> News Headline</label>
+                            <input type="text" id="newsHeadline" placeholder="Enter news headline">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="newsContent"><i class="fas fa-file-alt"></i> Article Content</label>
+                            <textarea id="newsContent" rows="8" placeholder="Paste the full article text here"></textarea>
+                        </div>
+                        
+                        <div class="upload-area">
+                            <label class="upload-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Upload File (CSV, TXT, PDF)</span>
+                                <input type="file" id="fileUpload" accept=".csv,.txt,.pdf" hidden>
+                            </label>
+                            <div id="fileName" class="file-name"></div>
+                        </div>
+                        
+                        <button class="btn-primary btn-analyze" id="analyzeBtn">
+                            <i class="fas fa-search"></i> Analyze News
+                        </button>
+                    </div>
+                    
+                    <!-- Prediction Result -->
+                    <div id="predictionResult" class="prediction-result" style="display: none;">
+                        <div class="result-header">
+                            <h3>Prediction Result</h3>
+                            <div class="result-badge" id="resultBadge">
+                                <i class="fas fa-check-circle"></i>
+                                <span id="resultLabel">REAL</span>
+                            </div>
+                        </div>
+                        
+                        <div class="result-content">
+                            <div class="confidence-section">
+                                <h4>Confidence Score</h4>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceBar"></div>
+                                </div>
+                                <p class="confidence-value" id="confidenceValue">87.5%</p>
+                            </div>
+                            
+                            <div class="explanation-section">
+                                <h4>Explanation</h4>
+                                <div class="explanation-text" id="explanationText">
+                                    The article shows credible sourcing and balanced language.
+                                </div>
+                            </div>
+                            
+                            <div class="keyword-analysis">
+                                <h4>Keyword Highlighting</h4>
+                                <div class="keywords-container" id="keywordsContainer">
+                                    <!-- Keywords will be inserted here -->
+                                </div>
+                            </div>
+                            
+                            <div class="sentiment-analysis">
+                                <h4>Sentiment Analysis</h4>
+                                <div class="sentiment-indicator" id="sentimentIndicator">
+                                    <i class="fas fa-smile"></i>
+                                    <span>Neutral</span>
+                                </div>
+                            </div>
+                            
+                            <div class="source-credibility">
+                                <h4>Source Credibility</h4>
+                                <div class="credibility-rating" id="credibilityRating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span>4/5 - High Reliability</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feedback-section">
+                            <h4>Was this prediction helpful?</h4>
+                            <div class="feedback-buttons">
+                                <button class="btn-feedback" data-feedback="correct">
+                                    <i class="fas fa-thumbs-up"></i> Correct
+                                </button>
+                                <button class="btn-feedback" data-feedback="incorrect">
+                                    <i class="fas fa-thumbs-down"></i> Incorrect
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="download-options">
+                            <button class="btn-secondary" id="downloadPDF">
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </button>
+                            <button class="btn-secondary" id="downloadCSV">
+                                <i class="fas fa-file-csv"></i> Download CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- History Section -->
+            <section id="historySection" class="dashboard-section">
+                <div class="history-container">
+                    <div class="history-header">
+                        <h2>Analysis History</h2>
+                        <div class="history-filters">
+                            <input type="text" id="historySearch" placeholder="Search history...">
+                            <select id="filterLabel">
+                                <option value="all">All Labels</option>
+                                <option value="real">Real</option>
+                                <option value="fake">Fake</option>
+                            </select>
+                            <input type="date" id="filterDate">
+                            <button class="btn-secondary" id="clearHistory">Clear History</button>
+                        </div>
+                    </div>
+                    
+                    <div class="history-table-container">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Headline</th>
+                                    <th>Label</th>
+                                    <th>Confidence</th>
+                                    <th>Sentiment</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- History items will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Statistics Section -->
+            <section id="statisticsSection" class="dashboard-section">
+                <div class="statistics-container">
+                    <h2>Real vs Fake Statistics</h2>
+                    
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>Distribution Chart</h3>
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3>Analysis Over Time</h3>
+                            <canvas id="timeSeriesChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-summary">
+                        <div class="summary-item">
+                            <h4>Total Analyses</h4>
+                            <p id="summaryTotal">0</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Real News</h4>
+                            <p id="summaryReal" class="real">0</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Fake News</h4>
+                            <p id="summaryFake" class="fake">0</p>
+                        </div>
+                        <div class="summary-item">
+                            <h4>Fake Percentage</h4>
+                            <p id="summaryFakePercent">0%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Trending Topics Section -->
+            <section id="trendingSection" class="dashboard-section">
+                <div class="trending-container">
+                    <h2>Trending Fake News Topics</h2>
+                    
+                    <div class="trending-grid">
+                        <div class="trending-card">
+                            <i class="fas fa-virus"></i>
+                            <h4>Health Misinformation</h4>
+                            <p>245 detected today</p>
+                            <div class="trend-indicator up">
+                                <i class="fas fa-arrow-up"></i> 15%
+                            </div>
+                        </div>
+                        
+                        <div class="trending-card">
+                            <i class="fas fa-vote-yea"></i>
+                            <h4>Political Claims</h4>
+                            <p>189 detected today</p>
+                            <div class="trend-indicator up">
+                                <i class="fas fa-arrow-up"></i> 8%
+                            </div>
+                        </div>
+                        
+                        <div class="trending-card">
+                            <i class="fas fa-dollar-sign"></i>
+                            <h4>Financial Scams</h4>
+                            <p>156 detected today</p>
+                            <div class="trend-indicator down">
+                                <i class="fas fa-arrow-down"></i> 3%
+                            </div>
+                        </div>
+                        
+                        <div class="trending-card">
+                            <i class="fas fa-science"></i>
+                            <h4>Science Claims</h4>
+                            <p>134 detected today</p>
+                            <div class="trend-indicator stable">
+                                <i class="fas fa-minus"></i> 0%
+                            </div>
+                        </div>
+                        
+                        <div class="trending-card">
+                            <i class="fas fa-star"></i>
+                            <h4>Celebrity Gossip</h4>
+                            <p>98 detected today</p>
+                            <div class="trend-indicator up">
+                                <i class="fas fa-arrow-up"></i> 22%
+                            </div>
+                        </div>
+                        
+                        <div class="trending-card">
+                            <i class="fas fa-laptop-code"></i>
+                            <h4>Technology Myths</h4>
+                            <p>87 detected today</p>
+                            <div class="trend-indicator down">
+                                <i class="fas fa-arrow-down"></i> 5%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Model Info Section -->
+            <section id="modelInfoSection" class="dashboard-section">
+                <div class="model-info-container">
+                    <h2>Model Performance Metrics</h2>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h3>Accuracy</h3>
+                            <p class="metric-value">95.2%</p>
+                            <p class="metric-desc">Overall accuracy rate</p>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <i class="fas fa-bullseye"></i>
+                            <h3>Precision</h3>
+                            <p class="metric-value">94.8%</p>
+                            <p class="metric-desc">True positive rate</p>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <i class="fas fa-recycle"></i>
+                            <h3>Recall</h3>
+                            <p class="metric-value">96.1%</p>
+                            <p class="metric-desc">Sensitivity measure</p>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <i class="fas fa-balance-scale"></i>
+                            <h3>F1 Score</h3>
+                            <p class="metric-value">95.4%</p>
+                            <p class="metric-desc">Harmonic mean</p>
+                        </div>
+                    </div>
+                    
+                    <div class="model-details">
+                        <h3>Model Information</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="label">Algorithm:</span>
+                                <span class="value">BERT-based Neural Network</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Training Data:</span>
+                                <span class="value">1M+ news articles</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Last Updated:</span>
+                                <span class="value">March 2026</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="label">Version:</span>
+                                <span class="value">v2.5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Settings Section -->
+            <section id="settingsSection" class="dashboard-section">
+                <div class="settings-container">
+                    <h2>User Settings</h2>
+                    
+                    <div class="settings-groups">
+                        <div class="settings-group">
+                            <h3>Notification Preferences</h3>
+                            <div class="setting-item">
+                                <label class="toggle-label">
+                                    <span>Email Notifications</span>
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-switch"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="toggle-label">
+                                    <span>Daily Reports</span>
+                                    <input type="checkbox">
+                                    <span class="toggle-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3>Privacy Settings</h3>
+                            <div class="setting-item">
+                                <label class="toggle-label">
+                                    <span>Save Analysis History</span>
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-switch"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <label class="toggle-label">
+                                    <span>Share Anonymous Data</span>
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-switch"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-group">
+                            <h3>Account Actions</h3>
+                            <button class="btn-secondary">Change Password</button>
+                            <button class="btn-secondary">Export My Data</button>
+                            <button class="btn-danger">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
